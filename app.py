@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
+import requests
+import os
 
 from pathlib import Path
 
@@ -140,8 +142,18 @@ FEATURES_PATH = BASE_DIR / "feature_names.csv"
 # LOAD TRAINED MODEL AND SUPPORTING FILES
 # --------------------------------------------------
 
+
+MODEL_URL = "https://github.com/mahzooma/Human_Activity_Recognition_KNN/releases/download/v1.0/knn_activity_model.pkl"
+
 @st.cache_resource
 def load_artifacts():
+
+    if not os.path.exists(MODEL_PATH):
+        response = requests.get(MODEL_URL, timeout=120)
+        response.raise_for_status()
+
+        with open(MODEL_PATH, "wb") as file:
+            file.write(response.content)
 
     model = joblib.load(MODEL_PATH)
     scaler = joblib.load(SCALER_PATH)
@@ -157,6 +169,7 @@ try:
 except Exception as error:
     st.error(f"Unable to load project files: {error}")
     st.stop()
+
 
 
 # --------------------------------------------------
