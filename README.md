@@ -1,5 +1,9 @@
 # Human Activity Recognition Using KNN
 
+## Live Demo
+Try the deployed application here:
+[Human Activity Recognition – Live Demo](https://human-activity-knn-ml.streamlit.app/)
+
 ## Project Overview
 This project uses a K-Nearest Neighbors (KNN) machine learning algorithm to classify six different human activities based on smartphone sensor-derived features.
 
